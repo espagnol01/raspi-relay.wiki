@@ -29,3 +29,27 @@ _Write down this IP address to connect from the computer later._
 
 `sudo apt-get upgrade`
 
+# **Part 2**
+Setup Raspberry as an access point to create a isolated network
+
+`sudo apt-get install hostapd isc-dhcp-server`
+
+`sudo apt-get install iptables-persistent` _You'll get two 'config' screens, say Yes to both_
+
+`sudo nano /etc/dhcp/dhcpd.conf`
+
+**Find the lines that say**
+
+```
+option domain-name "example.org";
+
+option domain-name-servers ns1.example.org, ns2.example.org;
+```
+
+**And add a **#** to the beginning of each line, so that they say**
+
+```
+#option domain-name "example.org";
+
+#option domain-name-servers ns1.example.org, ns2.example.org;
+```
