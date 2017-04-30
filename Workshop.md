@@ -148,3 +148,11 @@ Run
 
 `sudo nano /etc/default/hostapd`
 
+Find the line 
+```
+#DAEMON_CONF=""
+```
+And edit it so it says 
+```
+DAEMON_CONF="/etc/hostapd/hostapd.conf"
+```
