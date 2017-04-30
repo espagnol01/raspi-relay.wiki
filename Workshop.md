@@ -1,3 +1,15 @@
+Before you start with this tutorial you will need the following programs installed in your computer:
+
+**[WIN32 Disk Imager](https://sourceforge.net/projects/win32diskimager/)** _To burn the image file in the SD Card_
+
+**WinSCP** _To upload pictures to the Raspberry Pi over the network_
+
+**PuTTY** _To connect trough SSH to the Raspberry Pi_
+
+**7ZIP** To unzip system images
+
+This last three programs you can find [Here](https://ninite.com)
+
 # **Part 1: Raspberry Pi 3 Initial Setup**
 
 1. Use a class 10 SD Card (This is important).
@@ -152,7 +164,65 @@ Find the line
 ```
 #DAEMON_CONF=""
 ```
-And edit it so it says 
+And edit it so it say
 ```
 DAEMON_CONF="/etc/hostapd/hostapd.conf"
 ```
+Save the file by typing in **Control-X** then **Y** then **return**
+
+Run
+
+`sudo nano /etc/init.d/hostapd`
+
+Find the line 
+```
+#DAEMON_CONF=""
+```
+And edit it so it say
+```
+DAEMON_CONF="/etc/hostapd/hostapd.conf"
+```
+Save the file by typing in **Control-X** then **Y** then **return**
+
+## Configure Network Address Translation
+
+Run
+
+`sudo nano /etc/sysctl.conf`
+
+Add the line
+```
+net.ipv4.ip_forward=1
+```
+To the buttom of the file
+
+Save the file by typing in **Control-X** then **Y** then **return**
+
+Run
+
+`sudo sh -c "echo 1 > /proc/sys/net/ipv4/ip_forward"`
+
+Run
+
+`sudo iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE`
+`sudo iptables -A FORWARD -i eth0 -o wlan0 -m state --state RELATED,ESTABLISHED -j ACCEPT`
+`sudo iptables -A FORWARD -i wlan0 -o eth0 -j ACCEPT`
+
+Run
+
+`sudo sh -c "iptables-save > /etc/iptables/rules.v4"`
+
+Now, we are going to set up everything to start automatically every time the Pi boots up. To do so, run
+
+`sudo service hostapd start `
+
+`sudo service isc-dhcp-server start`
+
+`sudo update-rc.d hostapd enable `
+
+`sudo update-rc.d isc-dhcp-server enable`
+
+## Connecting to the access point from Windows/Mac
+
+Now we are going to connect to 
+
