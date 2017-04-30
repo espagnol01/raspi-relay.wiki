@@ -1,5 +1,4 @@
-# **Part 1**
-Raspberry Pi 3 Setup
+# **Part 1: Raspberry Pi 3 Initial Setup**
 
 1. Use a class 10 SD Card (This is important).
 2. Download the latest Raspbian Jessie Lite SD Card Image.
@@ -8,7 +7,7 @@ Raspberry Pi 3 Setup
 
 _Default username and password are pi and raspberry_
 
-**Run**
+Run
 
 `sudo raspi-config`
 
@@ -29,27 +28,114 @@ _Write down this IP address to connect from the computer later._
 
 `sudo apt-get upgrade`
 
-# **Part 2**
-Setup Raspberry as an access point to create a isolated network
+# **Part 2: Setting up wireless adapter as an access point**
+
+Run
 
 `sudo apt-get install hostapd isc-dhcp-server`
 
-`sudo apt-get install iptables-persistent` _You'll get two 'config' screens, say Yes to both_
+`sudo apt-get install iptables-persistent` 
+
+_You'll get two 'config' screens, say Yes to both_
 
 `sudo nano /etc/dhcp/dhcpd.conf`
 
-**Find the lines that say**
-
+Find the lines that say
 ```
 option domain-name "example.org";
-
 option domain-name-servers ns1.example.org, ns2.example.org;
 ```
-
-**And add a **#** to the beginning of each line, so that they say**
-
+And add a **#** to the beginning of each line, so that they say
 ```
 #option domain-name "example.org";
-
 #option domain-name-servers ns1.example.org, ns2.example.org;
 ```
+Find the lines that say
+```
+# If this DHCP server is the official DHCP server for the local
+# network, the authoritative directive should be uncommented.
+#authoritative;
+```
+And remove the **#** so it says
+```
+# If this DHCP server is the official DHCP server for the local
+# network, the authoritative directive should be uncommented.
+authoritative;
+```
+Then scroll down to the bottom and add the following lines
+```
+subnet 192.168.42.0 netmask 255.255.255.0 {
+	range 192.168.42.10 192.168.42.50;
+	option broadcast-address 192.168.42.255;
+	option routers 192.168.42.1;
+	default-lease-time 600;
+	max-lease-time 7200;
+	option domain-name "local";
+	option domain-name-servers 8.8.8.8, 8.8.4.4;
+}
+```
+
+Save the file by typing in **Control-X** then **Y** then **return**
+
+Run
+
+`sudo nano /etc/default/isc-dhcp-server`
+
+Scroll down to **INTERFACES=""** and update it to say **INTERFACES="wlan0"**
+
+Save the file by typing in **Control-X** then **Y** then **return**
+
+## Set up the adapter to have a static IP address
+
+Run
+
+`sudo ifdown wlan0`
+
+Run
+
+`sudo nano /etc/network/interfaces`
+
+Mark with a **#** all the lines related with the old **wlan0** configuration
+
+Add the following lines after **allow-hotplug wlan0**
+
+```
+iface wlan0 inet static
+  address 192.168.42.1
+  netmask 255.255.255.0
+```
+
+Save the file by typing in **Control-X** then **Y** then **return**
+
+Assign a static IP address to the wifi adapter by running 
+
+`sudo ifconfig wlan0 192.168.42.1`
+
+## Setup the access point
+
+Create a new file by running 
+
+`sudo nano /etc/hostapd/hostapd.conf`
+
+Paste the following inside the file
+
+```
+interface=wlan0
+driver=rtl871xdrv
+ssid=Pi_AP
+country_code=US
+hw_mode=g
+channel=6
+macaddr_acl=0
+auth_algs=1
+ignore_broadcast_ssid=0
+wpa=2
+wpa_passphrase=Raspberry
+wpa_key_mgmt=WPA-PSK
+wpa_pairwise=CCMP
+wpa_group_rekey=86400
+ieee80211n=1
+wme_enabled=1
+```
+
+Change the text after **ssid=** and **wpa_passphrase=** for the **SSID** and **Password** of your choice
