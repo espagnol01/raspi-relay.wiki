@@ -121,16 +121,16 @@ Paste the following inside the file
 
 ```
 interface=wlan0
-driver=rtl871xdrv
-ssid=Pi_AP
-country_code=US
+#driver=nl80211
+ssid=Intergate_AP
+country_code=SE
 hw_mode=g
 channel=6
 macaddr_acl=0
 auth_algs=1
 ignore_broadcast_ssid=0
 wpa=2
-wpa_passphrase=Raspberry
+wpa_passphrase=b7at87t6
 wpa_key_mgmt=WPA-PSK
 wpa_pairwise=CCMP
 wpa_group_rekey=86400
@@ -139,3 +139,12 @@ wme_enabled=1
 ```
 
 Change the text after **ssid=** and **wpa_passphrase=** for the **SSID** and **Password** of your choice
+
+Save the file by typing in **Control-X** then **Y** then **return**
+
+_Make sure each line has no extra spaces or tabs at the end or beginning_
+
+Run
+
+`sudo nano /etc/default/hostapd`
+
