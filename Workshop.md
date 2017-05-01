@@ -33,7 +33,6 @@ _Write down this IP address to connect from the computer later._
 
 * Change user password. _OK-> Enter new UNIX password-> Repeat password-> OK_
 * Change the timezone. _Localisation Options-> Change Timezone->Europe-> Stockholm_
-* Enable SSH. _Interfacing options-> P2 SSH-> YES-> OK
 * Expand file system. _Advance Options-> A1 Expand file system-> OK_
 * Finish and reboot. _Finish-> OK_
 
