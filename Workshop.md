@@ -1,12 +1,12 @@
 Before you start with this tutorial you will need the following programs installed in your computer:
 
-**[WIN32 Disk Imager](https://sourceforge.net/projects/win32diskimager/)** _To burn the image file in the SD Card_
+* **[WIN32 Disk Imager](https://sourceforge.net/projects/win32diskimager/)** _To burn the image file in the SD Card_
 
-**WinSCP** _To upload pictures to the Raspberry Pi over the network_
+* **WinSCP** _To upload pictures to the Raspberry Pi over the network_
 
-**PuTTY** _To connect trough SSH to the Raspberry Pi_
+* **PuTTY** _To connect trough SSH to the Raspberry Pi_
 
-**7ZIP** To unzip system images
+* **7ZIP** To unzip system images
 
 This last three programs you can find [Here](https://ninite.com)
 
@@ -224,5 +224,7 @@ Now, we are going to set up everything to start automatically every time the Pi 
 
 ## Connecting to the access point from Windows/Mac
 
-Now we are going to connect to 
+Now, let´s connect to the access point using Windows interface. If you can navigate, everything is working as it should.
+
+
 
