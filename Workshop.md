@@ -133,16 +133,16 @@ Paste the following inside the file
 
 ```
 interface=wlan0
-#driver=nl80211
-ssid=Intergate_AP
-country_code=SE
+#driver=rtl871xdrv
+ssid=Pi_AP
+country_code=US
 hw_mode=g
 channel=6
 macaddr_acl=0
 auth_algs=1
 ignore_broadcast_ssid=0
 wpa=2
-wpa_passphrase=b7at87t6
+wpa_passphrase=Raspberry
 wpa_key_mgmt=WPA-PSK
 wpa_pairwise=CCMP
 wpa_group_rekey=86400
@@ -176,11 +176,11 @@ Run
 
 Find the line 
 ```
-#DAEMON_CONF=""
+#DAEMON_CONF=
 ```
 And edit it so it say
 ```
-DAEMON_CONF="/etc/hostapd/hostapd.conf"
+DAEMON_CONF=/etc/hostapd/hostapd.conf
 ```
 Save the file by typing in **Control-X** then **Y** then **return**
 
@@ -227,6 +227,5 @@ Now, we are going to set up everything to start automatically every time the Pi 
 ## Connecting to the access point from Windows/Mac
 
 Now, let´s connect to the access point using Windows interface. If you can navigate, everything is working as it should.
-
 
 
