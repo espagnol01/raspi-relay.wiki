@@ -230,4 +230,21 @@ Reboot
 
 Now, let´s connect to the access point using Windows interface. If you can surf the web, everything is working as it should.
 
+# **Part 3: Installing Domoticz Server**
+
+This is the most difficult part of the ecuation
+
+Run
+
+`sudo curl -L install.domoticz.com | sudo bash `
+
+**Follow the wizard**
+* Port number: 8080 (by default)
+* HTTPS port number: 443 (by default)
+* Installation folder: /home/pi/domoticz
+
+Installation complete!-> OK
+
+**Now you can access the server entering 192.168.0.41:8080 or 192.168.0.41:443**
+
 
