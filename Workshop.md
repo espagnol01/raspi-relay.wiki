@@ -200,20 +200,14 @@ Run
 
 `sudo sh -c "iptables-save > /etc/iptables.ipv4.nat"`
 
-Go back to interfaces
 
-`sudo nano /etc/network/interfaces`
-
-Add the following at the end of the file
-```
-up iptables-restore < /etc/iptables.ipv4.nat
-```
-
-Now, we are going to set up everything to start automatically every time the Pi boots up. To do so, run
+Now we are going to start the service
 
 `sudo service hostapd start `
 
 `sudo service isc-dhcp-server start`
+
+If there are no error, we set it up to start automatically every time the Pi boots up. To do so, run
 
 `sudo update-rc.d hostapd enable `
 
@@ -225,6 +219,6 @@ Reboot
 
 ## Connecting to the access point from Windows/Mac
 
-Now, let´s connect to the access point using Windows interface. If you can navigate, everything is working as it should.
+Now, let´s connect to the access point using Windows interface. If you can surf the web, everything is working as it should.
 
 
