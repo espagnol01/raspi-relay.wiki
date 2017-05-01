@@ -190,11 +190,11 @@ Run
 
 `sudo nano /etc/sysctl.conf`
 
-Add the line
+Add the following at the end of the file:
+
 ```
 net.ipv4.ip_forward=1
 ```
-To the buttom of the file
 
 Save the file by typing in **Control-X** then **Y** then **return**
 
@@ -205,7 +205,9 @@ Run
 Run
 
 `sudo iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE`
+
 `sudo iptables -A FORWARD -i eth0 -o wlan0 -m state --state RELATED,ESTABLISHED -j ACCEPT`
+
 `sudo iptables -A FORWARD -i wlan0 -o eth0 -j ACCEPT`
 
 Run
