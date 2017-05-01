@@ -53,10 +53,6 @@ Run
 
 `sudo apt-get install hostapd isc-dhcp-server`
 
-`sudo apt-get install iptables-persistent` 
-
-_You'll get two 'config' screens, say Yes to both_
-
 `sudo nano /etc/dhcp/dhcpd.conf`
 
 Find the lines that say
@@ -140,21 +136,18 @@ Paste the following inside the file
 
 ```
 interface=wlan0
-#driver=rtl871xdrv
-ssid=Pi_AP
-country_code=US
+driver=nl80211
+ssid=Intergate_AP
 hw_mode=g
-channel=6
+channel=1
 macaddr_acl=0
 auth_algs=1
 ignore_broadcast_ssid=0
 wpa=2
-wpa_passphrase=Raspberry
+wpa_passphrase=raspberry
 wpa_key_mgmt=WPA-PSK
-wpa_pairwise=CCMP
-wpa_group_rekey=86400
-ieee80211n=1
-wme_enabled=1
+wpa_pairwise=TKIP
+rsn_pairwise=CCMP
 ```
 
 Change the text after **ssid=** and **wpa_passphrase=** for the **SSID** and **Password** of your choice
@@ -178,18 +171,6 @@ DAEMON_CONF="/etc/hostapd/hostapd.conf"
 Save the file by typing in **Control-X** then **Y** then **return**
 
 Run
-
-`sudo nano /etc/init.d/hostapd`
-
-Find the line 
-```
-#DAEMON_CONF=
-```
-And edit it so it say
-```
-DAEMON_CONF=/etc/hostapd/hostapd.conf
-```
-Save the file by typing in **Control-X** then **Y** then **return**
 
 ## Configure Network Address Translation
 
@@ -221,6 +202,15 @@ Run
 
 `sudo sh -c "iptables-save > /etc/iptables/rules.v4"`
 
+Go back to interfaces
+
+`sudo nano /etc/network/interfaces`
+
+Add the following at the end of the file
+```
+up iptables-restore < /etc/iptables.ipv4.nat
+```
+
 Now, we are going to set up everything to start automatically every time the Pi boots up. To do so, run
 
 `sudo service hostapd start `
@@ -230,6 +220,10 @@ Now, we are going to set up everything to start automatically every time the Pi 
 `sudo update-rc.d hostapd enable `
 
 `sudo update-rc.d isc-dhcp-server enable`
+
+Reboot
+
+`sudo reboot`
 
 ## Connecting to the access point from Windows/Mac
 
