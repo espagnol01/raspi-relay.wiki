@@ -47,6 +47,8 @@ _Accept the Warning Alert clickling "YES"._
 
 `sudo apt-get upgrade`
 
+`sudo reboot`
+
 # **Part 2: Setting up wireless adapter as an access point**
 
 Run
