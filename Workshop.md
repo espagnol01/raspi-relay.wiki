@@ -247,13 +247,29 @@ Installation complete!-> OK
 
 **Now you can access the server entering 192.168.0.41:8080 or 192.168.0.41:443**
 
+Version 3577 has a compatibility problem with the firmware on the Raspberry Pi 3 so we need to do a downgrade. In order to do so, we need first to install the tool rpi-update
+
+`sudo apt-get install rpi-update`
+
+Then we proceed with the downgrade
+
+`sudo rpi-update 52241088c1da59a359110d39c1875cda56496764`
+ 
 ## Setting up GPIO ports on the Raspberry PI
 
 First we need to install the GPIO driver wich is based on the wiringPi library by Gordon Henderson. Install it like so:
 
-`sudo apt-get install wiringPi`
+`git clone git://git.drogon.net/wiringPi`
 
-And test the installation with:
+`cd ~/wiringPi`
+
+`git pull origin`
+
+`cd ~/wiringPi`
+
+`sudo ./build`
+
+And test the installation with
 
 `gpio readall`
 
