@@ -281,5 +281,21 @@ COM -> JUMPER
 GND -> JUMPER
 ```
 
+After everything is connected, power on the Raspberry Pi, login and run:
+
+`sudo nano /etc/init.d/domoticz.sh`
+
+Add the following to the buttom of the file
+
+```
+#Run export GPIO Raspberry
+
+/usr/bin/gpio export 17 out
+/usr/bin/gpio export 18 out
+/usr/bin/gpio export 27 out
+/usr/bin/gpio export 22 out
+```
+Save the file by typing in **Control-X** then **Y** then **return**
+
 
 
