@@ -301,4 +301,10 @@ Restart
 
 `sudo shutdown -r now`
 
+## Adding the Relay Board to Domoticz
 
+You need first to declare the GPIO port in Domoticz. To do so, go to the "Hardware" tab, type in a name like "GPIO Port" and select "Raspberry's GPIO Port" as type, then click add.
+Next, go to the "Switches" tab, and for each GPIO pin, click "Manual Light/Switch" and proceed as follows:
+
+For outputs
+Select the GPIO port hardware you just configured, give it a name, select the "On/Off" switch type and a "GPIO" type. You can now select the pin in the list. Obviously, the ones you configured above should not start with the "! NON EXPORTED" mention. You can test the output if you like (the "Test" button will just set the output to HI), and then click "Add Device".
