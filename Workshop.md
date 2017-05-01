@@ -47,6 +47,8 @@ _Accept the Warning Alert clickling "YES"._
 
 `sudo apt-get upgrade`
 
+`sudo reboot`
+
 # **Part 2: Setting up wireless adapter as an access point**
 
 Run
@@ -101,10 +103,6 @@ Scroll down to **INTERFACES=""** and update it to say **INTERFACES="wlan0"**
 Save the file by typing in **Control-X** then **Y** then **return**
 
 ## Set up the adapter to have a static IP address
-
-Run
-
-`sudo ifdown wlan0`
 
 Run
 
@@ -200,7 +198,7 @@ Run
 
 Run
 
-`sudo sh -c "iptables-save > /etc/iptables/rules.v4"`
+`sudo sh -c "iptables-save > /etc/iptables.ipv4.nat"`
 
 Go back to interfaces
 
