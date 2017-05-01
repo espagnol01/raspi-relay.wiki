@@ -23,11 +23,16 @@ Run
 
 `sudo raspi-config`
 
-Interfacing Options-> P2 SSH-> Would you like to enable SSH?-> YES
+* Interfacing Options-> P2 SSH-> Would you like to enable SSH?-> YES
+* Finish. _Finish-> OK_
 
 `ifconfig`
 
-_Write down this IP address to connect from the computer later._
+_Now that we know the IP address of the device, we can connect from the computer._
+
+Open PuTTY and enter the IP address in the Host Name (or IP address) field.
+
+_Accept the Warning Alert clickling "YES"._
 
 `sudo raspi-config`
 
