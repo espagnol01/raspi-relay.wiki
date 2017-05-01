@@ -49,7 +49,7 @@ _Accept the Warning Alert clickling "YES"._
 
 `sudo reboot`
 
-# **Part 2: Setting up wireless adapter as an access point**
+# **Part 2: Setting up the wireless adapter as an access point**
 
 Run
 
