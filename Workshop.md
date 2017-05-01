@@ -124,7 +124,7 @@ Assign a static IP address to the wifi adapter by running
 
 `sudo ifconfig wlan0 192.168.42.1`
 
-## Setup the access point
+## Creating a Network
 
 Create a new file by running 
 
