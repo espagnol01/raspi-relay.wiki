@@ -200,6 +200,15 @@ Run
 
 `sudo sh -c "iptables-save > /etc/iptables.ipv4.nat"`
 
+Go back to the interfaces
+
+Run
+
+`sudo nano /etc/network/interfaces`
+
+And paste the following at the end of the file
+
+`up iptables-restore < /etc/iptables.ipv4.nat`
 
 Now we are going to start the service
 
