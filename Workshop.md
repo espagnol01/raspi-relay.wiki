@@ -247,4 +247,39 @@ Installation complete!-> OK
 
 **Now you can access the server entering 192.168.0.41:8080 or 192.168.0.41:443**
 
+## Setting up GPIO ports on the Raspberry PI
+
+First we need to install the GPIO driver wich is based on the wiringPi library by Gordon Henderson. Install it like so:
+
+`sudo apt-get install wiringPi`
+
+And test the installation with:
+
+`gpio readall`
+
+Take a look at the diagram [here](https://www.element14.com/community/servlet/JiveServlet/previewBody/73950-102-10-339300/pi3_gpio.png) and select the pins you want to use as outputs. For this purpose we can only use the pin GPIO17, GPIO18, GPIO27, GPIO22.
+
+## Connect the relay board to the Raspberry PI GPIO Ports
+
+First, shutdown the system
+
+`sudo shutdown -a`
+
+Wait a few seconds until the green ligh stops blinking
+
+Disconnect from the power
+
+Connect like this:
+```
+VCC -> 5V
+GND -> GROUND
+IN1 -> GPIO17
+IN2 -> GPIO18
+IN3 -> GPIO27
+IN4 -> GPIO22
+COM -> JUMPER
+GND -> JUMPER
+```
+
+
 
