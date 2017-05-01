@@ -10,7 +10,7 @@ Before you start with this tutorial you will need the following programs install
 
 This last three programs you can find [here](https://ninite.com)
 
-* **SD Formatter** _Format SD Card. It can be download from [here](https://www.sdcard.org/downloads/formatter_4/eula_windows/index.html)
+* **SD Formatter** _Format SD Card._ It can be download from [here](https://www.sdcard.org/downloads/formatter_4/eula_windows/index.html)
 
 # **Part 1: Raspberry Pi 3 Initial Setup**
 
