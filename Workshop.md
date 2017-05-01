@@ -285,7 +285,7 @@ After everything is connected, power on the Raspberry Pi, login and run:
 
 `sudo nano /etc/init.d/domoticz.sh`
 
-Add the following to the buttom of the file
+Add the following to the buttom of the file (right under the ":")
 
 ```
 #Run export GPIO Raspberry
@@ -297,5 +297,8 @@ Add the following to the buttom of the file
 ```
 Save the file by typing in **Control-X** then **Y** then **return**
 
+Restart
+
+`sudo shutdown -r now`
 
 
