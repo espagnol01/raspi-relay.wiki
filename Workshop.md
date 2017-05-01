@@ -31,9 +31,10 @@ _Write down this IP address to connect from the computer later._
 
 `sudo raspi-config`
 
+* Change user password. _OK-> Enter new UNIX password-> Repeat password-> OK_
+* Change the timezone. _Localisation Options-> Change Timezone->Europe-> Stockholm_
 * Expand file system. _Advance Options-> A1 Expand file system-> OK_
-* Change password. 
-* Change the timezone. 
+
 * Finish and reboot.
 
 `sudo apt-get update`
