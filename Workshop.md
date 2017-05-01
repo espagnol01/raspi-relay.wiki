@@ -8,7 +8,7 @@ Before you start with this tutorial you will need the following programs install
 
 * **7ZIP** To unzip system images
 
-This last three programs you can find [Here](https://ninite.com)
+This last three programs you can find [here](https://ninite.com)
 
 * **SD Formatter** _Format SD Card. It can be download from [here](https://www.sdcard.org/downloads/formatter_4/eula_windows/index.html)
 
