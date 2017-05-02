@@ -48,6 +48,8 @@ _Accept the Warning Alert clickling "YES"._
 
 `sudo apt-get upgrade`
 
+_Write **Y** to accept the installation._
+
 `sudo reboot`
 
 # **Part 2: Setting up the wireless adapter as an access point**
