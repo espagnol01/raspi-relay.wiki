@@ -254,6 +254,8 @@ Version 3577 has a compatibility problem with the firmware on the Raspberry Pi 3
 Then we proceed with the downgrade
 
 `sudo rpi-update 52241088c1da59a359110d39c1875cda56496764`
+
+`sudo reboot now`
  
 ## Setting up GPIO ports on the Raspberry PI
 
