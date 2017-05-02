@@ -16,7 +16,7 @@ This last three programs you can find [here](https://ninite.com)
 
 1. Use a class 10 SD Card (This is important).
 _If you are using an old SD Card, format it with SDFormatter Tool._
-2. Download the latest Raspbian Jessie Lite SD Card Image.
+2. Download the latest Raspbian Jessie Lite SD Card Image you can download it from [here](https://www.raspberrypi.org/downloads/raspbian/)
 3. Write the image to your SD Card (Win32 Disk Imager)
 4. Place the SD Card into the SD slot in the Raspberry Pi, connect a keyboard, Ethernet Cable, HDMI Monitor and plug the micro USB connector to the power.
 
