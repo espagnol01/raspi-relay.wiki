@@ -58,6 +58,8 @@ Run
 
 `sudo apt-get install hostapd isc-dhcp-server`
 
+_Write **Y** and press **return** to accept the installation._
+
 `sudo nano /etc/dhcp/dhcpd.conf`
 
 Find the lines that say
