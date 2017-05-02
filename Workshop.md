@@ -247,7 +247,7 @@ Installation complete!-> OK
 
 **Now you can access the server entering 192.168.0.41:8080 or 192.168.0.41:443**
 
-Version 3577 has a compatibility problem with the firmware on the Raspberry Pi 3 so we need to do a downgrade. In order to do so, we need first to install the tool rpi-update
+Version 3.5877 has a compatibility problem with the firmware on the Raspberry Pi 3 so we need to do a downgrade. In order to do so, we need first to install the tool rpi-update
 
 `sudo apt-get install rpi-update`
 
@@ -308,10 +308,10 @@ Add the following to the buttom of the file (right under the ":")
 ```
 #Run export GPIO Raspberry
 
-/usr/bin/gpio export 17 out
-/usr/bin/gpio export 18 out
-/usr/bin/gpio export 27 out
-/usr/bin/gpio export 22 out
+/usr/local/bin/gpio export 17 out
+/usr/local/bin/gpio export 18 out
+/usr/local/bin/gpio export 27 out
+/usr/local/bin/gpio export 22 out
 ```
 Save the file by typing in **Control-X** then **Y** then **return**
 
